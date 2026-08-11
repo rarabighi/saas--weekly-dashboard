@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAAS | Weekly Executive Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#08182c;
+    --navy-900:#0c2340;
+    --navy-800:#123356;
+    --navy-side:#1c4066;
+    --navy-700:#1a4a7a;
+    --navy-600:#2a5c8e;
+    --navy-100:#eaf0f7;
+    --gray-50:#f7f8fa;
+    --gray-100:#eef0f3;
+    --gray-200:#e1e5ea;
+    --gray-400:#b7bfc9;
+    --gray-500:#8791a0;
+    --gray-700:#57616e;
+    --white:#ffffff;
+    --up:#1f8a5f;
+    --down:#c0392b;
+    --accent:#1d6fd6;
+    --accent-dark:#15529f;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--gray-50);
+    color:var(--navy-900);
+    -webkit-font-smoothing:antialiased;
+    font-size:14px;
+  }
+
+  .app{ display:flex; min-height:100vh; }
+
+  /* ===== Sidebar ===== */
+  .sidebar{
+    width:270px; flex:0 0 270px;
+    background:var(--navy-side);
+    color:var(--white);
+    display:flex; flex-direction:column;
+    padding:30px 24px;
+    position:sticky; top:0; height:100vh; overflow-y:auto;
+  }
+  .brand{
+    display:flex; justify-content:center; padding-bottom:24px; margin-bottom:24px;
+    border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .brand img{ width:84px; height:auto; filter:brightness(0) invert(1); }
+
+  .side-label{
+    font-size:10.5px; letter-spacing:1px; color:rgba(255,255,255,0.45);
+    font-weight:700; margin:0 0 10px 1px; text-transform:uppercase;
+  }
+
+  .month-stepper{
+    display:flex; align-items:center; justify-content:space-between;
+    background:rgba(255,255,255,0.08); border-radius:10px;
+    padding:10px 12px; margin-bottom:20px;
+  }
+  .month-stepper button{
+    width:26px; height:26px; border-radius:7px; border:none;
+    background:rgba(255,255,255,0.10); color:var(--white);
+    font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:background .2s ease;
+  }
+  .month-stepper button:hover{ background:rgba(255,255,255,0.22); }
+  .month-stepper button:disabled{ opacity:.3; cursor:not-allowed; }
+  .month-stepper .m-name{ font-size:13.5px; font-weight:700; }
+
+  .full-month-pill{
+    display:flex; align-items:center; justify-content:space-between;
+    background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14);
+    border-radius:9px; padding:10px 12px; cursor:pointer; margin-bottom:10px;
+    transition:background .2s ease;
+  }
+  .full-month-pill:hover{ background:rgba(255,255,255,0.13); }
+  .full-month-pill.active{ background:var(--white); border-color:var(--white); }
+  .full-month-pill .w-label{ font-size:12.5px; font-weight:800; color:rgba(255,255,255,0.9); }
+  .full-month-pill.active .w-label{ color:var(--navy-950); }
+  .full-month-pill .w-dates{ font-size:10.5px; color:rgba(255,255,255,0.5); }
+  .full-month-pill.active .w-dates{ color:var(--navy-700); }
+
+  .week-list{ display:flex; flex-direction:column; gap:6px; margin-bottom:24px; }
+  .week-pill{
+    display:flex; align-items:center; justify-content:space-between;
+    background:rgba(255,255,255,0.05); border:1px solid transparent;
+    border-radius:9px; padding:9px 12px; cursor:pointer;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .week-pill:hover{ background:rgba(255,255,255,0.09); }
+  .week-pill.active{ background:var(--white); }
+  .week-pill .w-label{ font-size:12.5px; font-weight:700; color:rgba(255,255,255,0.85); }
+  .week-pill.active .w-label{ color:var(--navy-950); }
+  .week-pill .w-dates{ font-size:10.5px; color:rgba(255,255,255,0.5); }
+  .week-pill.active .w-dates{ color:var(--navy-700); }
+
+  .sidebar-foot{
+    margin-top:auto; padding-top:18px; border-top:1px solid rgba(255,255,255,0.1);
+    font-size:10.5px; color:rgba(255,255,255,0.4); line-height:1.7;
+  }
+
+  /* ===== Main ===== */
+  .main{ flex:1; min-width:0; padding:30px 34px 56px; }
+
+  .topbar{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    margin-bottom:28px; flex-wrap:wrap; gap:10px;
+    padding-bottom:18px; border-bottom:1px solid var(--gray-200);
+  }
+  .topbar h1{ font-size:21px; font-weight:800; color:var(--accent-dark); }
+  .topbar p{ font-size:12.5px; color:var(--gray-700); margin-top:3px; font-weight:500; }
+  .date-note{ font-size:12.5px; font-weight:700; color:var(--accent); white-space:nowrap; margin-top:2px; }
+
+  .section{ margin-bottom:40px; }
+  .section-title{
+    font-size:11px; font-weight:800; letter-spacing:.8px; text-transform:uppercase;
+    color:var(--gray-500); margin-bottom:14px;
+  }
+
+  /* ===== Stations table ===== */
+  .table-wrap{ overflow-x:auto; border:1px solid var(--gray-200); border-radius:10px; background:var(--white); }
+  table.data-table{ width:100%; border-collapse:collapse; min-width:620px; }
+  table.data-table th{
+    text-align:left; font-size:10.5px; font-weight:700; letter-spacing:.3px; text-transform:uppercase;
+    color:var(--gray-500); padding:12px 12px; border-bottom:1px solid var(--gray-200); white-space:nowrap;
+  }
+  table.data-table td{
+    padding:13px 12px; font-size:13.5px; font-weight:700; color:var(--accent-dark);
+    border-bottom:1px solid var(--gray-100); white-space:nowrap; font-variant-numeric:tabular-nums;
+  }
+  table.data-table tr:last-child td{ border-bottom:none; }
+  table.data-table td:first-child, table.data-table th:first-child{ font-weight:800; color:var(--navy-950); position:sticky; left:0; background:var(--white); }
+  table.data-table td.muted{ color:var(--accent-dark); font-weight:700; }
+  table.data-table tr.total-row td{ background:var(--gray-200); font-weight:800; color:var(--navy-950); border-top:2px solid var(--navy-side); }
+  table.data-table tr.total-row td:first-child{ background:var(--gray-200); color:var(--navy-950); }
+
+  .trend{ font-size:10.5px; margin-left:6px; font-weight:800; }
+  .trend.up{ color:var(--up); }
+  .trend.down{ color:var(--down); }
+
+  /* ===== Project blocks ===== */
+  .project{
+    background:var(--white); border:1px solid var(--gray-200); border-radius:10px;
+    padding:20px 22px; margin-bottom:14px;
+  }
+  .project-head{
+    margin:-20px -22px 16px; padding:15px 22px; background:var(--gray-100);
+    border-bottom:1px solid var(--gray-200); border-radius:10px 10px 0 0;
+  }
+  .project-head h3{ font-size:14.5px; font-weight:800; color:var(--accent-dark); }
+
+  .stat-row{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:26px 36px; }
+  .stat{ padding:0; border:none; }
+  .stat .label{ font-size:10.5px; font-weight:700; color:var(--gray-500); text-transform:uppercase; letter-spacing:.3px; margin-bottom:6px; }
+  .stat .val{ font-size:19px; font-weight:800; color:var(--accent-dark); font-variant-numeric:tabular-nums; }
+
+  .sub-table{ margin-top:16px; }
+  .sub-table table{ width:100%; border-collapse:collapse; }
+  .sub-table th{
+    text-align:left; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.3px;
+    color:var(--gray-500); padding:9px 10px; border-bottom:1px solid var(--gray-200);
+  }
+  .sub-table td{
+    padding:11px 10px; font-size:13px; font-weight:700; color:var(--accent-dark);
+    border-bottom:1px solid var(--gray-100);
+  }
+  .sub-table tr:last-child td{ border-bottom:none; }
+  .sub-table td:first-child{ color:var(--navy-950); font-weight:700; }
+  .sub-table tr.total-row td{ background:var(--gray-200); font-weight:800; color:var(--navy-950); border-top:2px solid var(--navy-side); }
+  .sub-table tr.total-row td:first-child{ color:var(--navy-950); }
+
+  .chart-wrap{ margin-top:18px; padding-top:6px; }
+  .bar-chart{ display:flex; align-items:flex-end; gap:28px; height:180px; padding:0 6px; border-bottom:1px solid var(--gray-200); }
+  .bar-col{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .bar-col .bar-val{ font-size:12.5px; font-weight:800; color:var(--accent-dark); margin-bottom:6px; }
+  .bar-col .bar{ width:56%; max-width:64px; background:linear-gradient(180deg, var(--accent), var(--navy-side)); border-radius:6px 6px 2px 2px; }
+  .bar-col .bar-name{ font-size:12px; font-weight:700; color:var(--gray-700); margin-top:10px; }
+
+  .donut-wrap{ display:flex; align-items:center; gap:32px; margin-bottom:20px; flex-wrap:wrap; }
+  .donut{ width:150px; height:150px; border-radius:50%; position:relative; flex:0 0 auto; }
+  .donut-hole{ position:absolute; inset:22px; background:var(--white); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .donut-hole .d-val{ font-size:19px; font-weight:800; color:var(--navy-950); line-height:1.1; }
+  .donut-hole .d-label{ font-size:9.5px; font-weight:700; color:var(--gray-500); text-transform:uppercase; letter-spacing:.4px; margin-top:2px; }
+  .donut-legend{ display:flex; flex-direction:column; gap:9px; }
+  .donut-legend .leg-row{ display:flex; align-items:center; gap:9px; font-size:12.5px; font-weight:700; color:var(--navy-950); }
+  .donut-legend .dot{ width:10px; height:10px; border-radius:3px; flex:0 0 auto; }
+  .donut-legend .leg-val{ color:var(--accent-dark); font-weight:800; margin-left:4px; }
+
+  footer.page-foot{
+    margin-top:36px; padding-top:16px; border-top:1px solid var(--gray-200);
+    font-size:11px; color:var(--gray-500);
+  }
+
+  .status-banner{
+    font-size:12.5px; font-weight:600; padding:10px 16px; border-radius:8px;
+    margin:-10px 0 24px; border:1px solid;
+  }
+  .status-banner.warn{ background:#fdf3e7; color:#8a5a17; border-color:#f0d9ae; }
+  .status-banner.info{ background:#eaf0f7; color:var(--navy-800); border-color:#cfdcea; }
+
+  @media (max-width: 860px){
+    .app{ flex-direction:column; }
+    .sidebar{ width:100%; flex:none; height:auto; position:relative; }
+    .main{ padding:22px 16px 40px; }
+    .stat{ border-right:none; padding:0 0 12px; flex:1 1 45%; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="SAAS">
+    </div>
+
+    <div class="side-label">Month</div>
+    <div class="month-stepper">
+      <button id="prevMonthBtn" onclick="shiftMonth(-1)">&#8249;</button>
+      <span class="m-name" id="monthName"></span>
+      <button id="nextMonthBtn" onclick="shiftMonth(1)">&#8250;</button>
+    </div>
+
+    <div class="side-label">Data View</div>
+    <div class="full-month-pill" id="fullMonthPill">
+      <span class="w-label">Monthly Overall</span>
+    </div>
+    <div class="week-list" id="weekList"></div>
+
+    <div class="sidebar-foot">
+      executive report<br>FMO - SAAS
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Weekly Executive Dashboard</h1>
+        <p>Station &amp; project performance overview</p>
+      </div>
+      <div class="date-note" id="dateNote"></div>
+    </div>
+    <div class="status-banner" id="statusBanner" style="display:none;"></div>
+
+    <div class="section" id="stations">
+      <div class="section-title">Stations</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Station</th>
+              <th>Flights</th>
+              <th>Passengers</th>
+              <th>Pax Trip</th>
+              <th>Pax Bus</th>
+              <th>Pax Serviceability</th>
+              <th>OTP</th>
+              <th>Safety Trip</th>
+            </tr>
+          </thead>
+          <tbody id="stationsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section" id="rac">
+      <div class="project">
+        <div class="project-head"><h3>RAC Shuttling</h3></div>
+        <div class="stat-row" id="racStats"></div>
+      </div>
+
+      <div class="project">
+        <div class="project-head"><h3>Trip.com</h3></div>
+        <div class="stat-row" id="tripStats"></div>
+      </div>
+
+      <div class="project">
+        <div class="project-head"><h3>Deportees</h3></div>
+        <div class="stat-row" id="murahalinTop"></div>
+        <div class="chart-wrap" id="murahalinChart"></div>
+      </div>
+
+      <div class="project">
+        <div class="project-head"><h3>CREW</h3></div>
+        <div class="donut-wrap" id="crewPie"></div>
+        <div class="sub-table">
+          <table>
+            <thead><tr><th>City</th><th>Crew Count</th><th>Crew Buses</th><th>Crew Serviceability</th></tr></thead>
+            <tbody id="crewTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ===================================================================
+   Sample data — replace with your actual figures.
+   In production these numbers would come from your weekly source
+   (e.g. a linked Google Sheet), keyed by month + week.
+   =================================================================== */
+const BASE = {
+  stations: {
+    "Jeddah":  { flights: 412, punctuality: 96, safety: 99.2, buses: 58, pax_trips: 1340, pax_count: 28650, readiness: 94 },
+    "Dammam":  { flights: 186, punctuality: 93, safety: 98.6, buses: 24, pax_trips: 560,  pax_count: 10920, readiness: 90 },
+    "Riyadh":  { flights: 355, punctuality: 95, safety: 99.0, buses: 46, pax_trips: 1105, pax_count: 23480, readiness: 92 },
+    "Madinah": { flights: 129, punctuality: 91, safety: 98.1, buses: 18, pax_trips: 402,  pax_count: 7860,  readiness: 88 }
+  },
+  rac: { duration_hours: 1240, km: 38500, passenger: 9640, bus_trip: 812, active_bus: 22, total_bus: 26 },
+  trip: { bookings: 1284, amount: 512600 },
+  murahalin: { readiness: 91, byCity: { "Jeddah":1180, "Dammam":540, "Madinah":410, "Riyadh":990 } },
+  crew: {
+    "Jeddah":  { trips: 96, count: 340, buses: 10, readiness: 93 },
+    "Riyadh":  { trips: 84, count: 300, buses: 8,  readiness: 90 },
+    "Madinah": { trips: 41, count: 150, buses: 4,  readiness: 87 },
+    "Dammam":  { trips: 52, count: 190, buses: 5,  readiness: 89 }
+  }
+};
+const CITIES = ["Jeddah","Dammam","Madinah","Riyadh"];
+const CODE_TO_NAME = { JED:"Jeddah", DMM:"Dammam", RUH:"Riyadh", MED:"Madinah" };
+const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxtHeaUBmxpxzy0DRuk7KUQlolg9FqR2tV0pHK2I9Wy1dlIgEvTKlBKLI4EIB_vS-sf/exec";
+
+let liveDataAvailable = false;
+const idx = { stations:{}, rac:{}, trip:{}, deportees:{}, crew:{} };
+
+function num(v){ const n = Number(v); return isNaN(n) ? 0 : n; }
+
+function buildIndices(json){
+  idx.stations = {}; idx.rac = {}; idx.trip = {}; idx.deportees = {}; idx.crew = {};
+
+  (json.Stations||[]).forEach(r=>{
+    const d = r["Week Start"], name = CODE_TO_NAME[r["Station"]] || r["Station"];
+    idx.stations[d] = idx.stations[d] || {};
+    idx.stations[d][name] = {
+      flights: num(r["Flights"]), pax_count: num(r["Passengers"]), pax_trips: num(r["Pax Trip"]),
+      buses: num(r["Pax Bus"]), readiness: num(r["Pax Serviceability"]), otp: num(r["OTP"]), safety: num(r["Safety Trip"])
+    };
+  });
+  (json.RAC||[]).forEach(r=>{
+    idx.rac[r["Week Start"]] = {
+      duration_hours: num(r["Total Duration (hrs)"]), km: num(r["Total KM"]), passenger: num(r["Passengers"]),
+      bus_trip: num(r["Bus Trips"]), active_bus: num(r["Active Buses"]), total_bus: num(r["Total Buses"])
+    };
+  });
+  (json.TripCom||[]).forEach(r=>{
+    idx.trip[r["Week Start"]] = { bookings: num(r["Bookings"]), amount: num(r["Amount"]) };
+  });
+  (json.Deportees||[]).forEach(r=>{
+    const d = r["Week Start"], name = CODE_TO_NAME[r["City"]] || r["City"];
+    idx.deportees[d] = idx.deportees[d] || { byCity:{}, readVals:[] };
+    idx.deportees[d].byCity[name] = num(r["Deportees"]);
+    idx.deportees[d].readVals.push(num(r["Serviceability"]));
+  });
+  (json.Crew||[]).forEach(r=>{
+    const d = r["Week Start"], name = CODE_TO_NAME[r["City"]] || r["City"];
+    idx.crew[d] = idx.crew[d] || {};
+    idx.crew[d][name] = { trips: num(r["Trips"]), count: num(r["Count"]), buses: num(r["Buses"]), readiness: num(r["Serviceability"]) };
+  });
+}
+
+async function fetchLiveData(){
+  try{
+    const res = await fetch(SHEET_API_URL);
+    if(!res.ok) throw new Error("bad response " + res.status);
+    const json = await res.json();
+    buildIndices(json);
+    liveDataAvailable = true;
+  } catch(err){
+    console.warn("Live data fetch failed, showing sample data instead.", err);
+    liveDataAvailable = false;
+  }
+}
+
+function showBanner(text, tone){
+  const el = document.getElementById("statusBanner");
+  if(!text){ el.style.display = "none"; return; }
+  el.textContent = text;
+  el.className = "status-banner " + tone;
+  el.style.display = "block";
+}
+
+function fmt(n){ return typeof n === "number" ? Math.round(n).toLocaleString("en-US") : n; }
+function money(n){ return "SAR " + Math.round(n).toLocaleString("en-US"); }
+
+/* deterministic light variation per week — placeholder only,
+   remove once real weekly figures are wired in */
+function scale(seed){ return 0.92 + ((seed * 37) % 17) / 100; }
+function pctAdj(v, seed){ return Math.max(80, Math.min(99.8, v + ((seed*13)%5 - 2))); }
+function trendArrow(cur, prev, prevHasData){
+  if(prevHasData === false) return "";
+  if(cur > prev + 0.05) return `<span class="trend up">&#9650;</span>`;
+  if(cur < prev - 0.05) return `<span class="trend down">&#9660;</span>`;
+  return "";
+}
+
+const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function fmtShort(d){ return `${monthNames[d.getMonth()].slice(0,3)} ${d.getDate()}`; }
+function fmtRange(start,end){ return `${fmtShort(start)} – ${fmtShort(end)}, ${end.getFullYear()}`; }
+function monthKey(y,m){ return y*12+m; }
+
+function getWeeksInMonth(year, monthIndex){
+  // Each week belongs to exactly one month: whichever month contains
+  // its Sunday start date. This avoids a boundary week being counted
+  // in two different months' "Monthly Overall" totals.
+  const weeks = [];
+  const firstOfMonth = new Date(year, monthIndex, 1);
+  const diffToSun = firstOfMonth.getDay();
+  let weekStart = new Date(year, monthIndex, 1 - diffToSun);
+  if(weekStart.getMonth() !== monthIndex || weekStart.getFullYear() !== year){
+    weekStart.setDate(weekStart.getDate()+7); // that week's start is in the previous month — skip it
+  }
+  let i = 0;
+  while(weekStart.getMonth() === monthIndex && weekStart.getFullYear() === year){
+    const weekEnd = new Date(weekStart); weekEnd.setDate(weekStart.getDate()+6);
+    weeks.push({ start:new Date(weekStart), end:weekEnd, index:i });
+    weekStart.setDate(weekStart.getDate()+7);
+    i++;
+  }
+  return weeks;
+}
+
+/* Fallback sample-data generator — used only if the live sheet can't be reached */
+function buildFromSeedMock(seed){
+  const stations = {};
+  Object.keys(BASE.stations).forEach(city=>{
+    const d = BASE.stations[city];
+    const s = scale(seed);
+    stations[city] = {
+      flights: d.flights*s, pax_count: d.pax_count*s, pax_trips: d.pax_trips*s, buses: d.buses,
+      readiness: pctAdj(d.readiness, seed), otp: pctAdj(d.punctuality, seed), safety: pctAdj(d.safety, seed)
+    };
+  });
+  const s = scale(seed);
+  const rac = {
+    duration_hours: BASE.rac.duration_hours*s, km: BASE.rac.km*s, passenger: BASE.rac.passenger*s,
+    bus_trip: BASE.rac.bus_trip*s, active_bus: BASE.rac.active_bus, total_bus: BASE.rac.total_bus
+  };
+  const trip = { bookings: BASE.trip.bookings*s, amount: BASE.trip.amount*s };
+  const murahalinByCity = {};
+  CITIES.forEach(c=> murahalinByCity[c] = BASE.murahalin.byCity[c]*s );
+  const murahalin = { readiness: pctAdj(BASE.murahalin.readiness, seed), byCity: murahalinByCity };
+  const crew = {};
+  CITIES.forEach(c=>{
+    const r = BASE.crew[c];
+    crew[c] = { trips: r.trips*s, count: r.count, buses: r.buses, readiness: pctAdj(r.readiness, seed) };
+  });
+  return { stations, rac, trip, murahalin, crew, hasData:true };
+}
+
+/* Aggregate a full month from sample data: sums for counts, averages for percentages */
+function buildFullMonthMock(year, monthIndex){
+  const wks = getWeeksInMonth(year, monthIndex);
+  const parts = wks.map(w => buildFromSeedMock(monthKey(year,monthIndex)*10 + w.index));
+  const n = parts.length;
+  const stations = {};
+  Object.keys(BASE.stations).forEach(city=>{
+    stations[city] = {
+      flights: parts.reduce((a,p)=>a+p.stations[city].flights,0),
+      pax_count: parts.reduce((a,p)=>a+p.stations[city].pax_count,0),
+      pax_trips: parts.reduce((a,p)=>a+p.stations[city].pax_trips,0),
+      buses: BASE.stations[city].buses,
+      readiness: parts.reduce((a,p)=>a+p.stations[city].readiness,0)/n,
+      otp: parts.reduce((a,p)=>a+p.stations[city].otp,0)/n,
+      safety: parts.reduce((a,p)=>a+p.stations[city].safety,0)/n
+    };
+  });
+  const rac = {
+    duration_hours: parts.reduce((a,p)=>a+p.rac.duration_hours,0),
+    km: parts.reduce((a,p)=>a+p.rac.km,0),
+    passenger: parts.reduce((a,p)=>a+p.rac.passenger,0),
+    bus_trip: parts.reduce((a,p)=>a+p.rac.bus_trip,0),
+    active_bus: BASE.rac.active_bus, total_bus: BASE.rac.total_bus
+  };
+  const trip = {
+    bookings: parts.reduce((a,p)=>a+p.trip.bookings,0),
+    amount: parts.reduce((a,p)=>a+p.trip.amount,0)
+  };
+  const murahalinByCity = {};
+  CITIES.forEach(c=> murahalinByCity[c] = parts.reduce((a,p)=>a+p.murahalin.byCity[c],0) );
+  const murahalin = { readiness: parts.reduce((a,p)=>a+p.murahalin.readiness,0)/n, byCity: murahalinByCity };
+  const crew = {};
+  CITIES.forEach(c=>{
+    crew[c] = {
+      trips: parts.reduce((a,p)=>a+p.crew[c].trips,0),
+      count: BASE.crew[c].count, buses: BASE.crew[c].buses,
+      readiness: parts.reduce((a,p)=>a+p.crew[c].readiness,0)/n
+    };
+  });
+  return { stations, rac, trip, murahalin, crew, hasData:true };
+}
+
+/* ---- Live-data builders: read from the indices built out of the Sheet ---- */
+function isoDate(d){
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+
+function hasDataForDate(dateStr){
+  return !!(idx.stations[dateStr] || idx.rac[dateStr] || idx.trip[dateStr] || idx.deportees[dateStr] || idx.crew[dateStr]);
+}
+
+function buildFromDate(dateStr){
+  const emptyStation = { flights:0, pax_count:0, pax_trips:0, buses:0, readiness:0, otp:0, safety:0 };
+  const emptyCrew = { trips:0, count:0, buses:0, readiness:0 };
+  const stations = {};
+  CITIES.forEach(name=>{ stations[name] = (idx.stations[dateStr]||{})[name] || emptyStation; });
+  const rac = idx.rac[dateStr] || { duration_hours:0, km:0, passenger:0, bus_trip:0, active_bus:0, total_bus:0 };
+  const trip = idx.trip[dateStr] || { bookings:0, amount:0 };
+  const dep = idx.deportees[dateStr];
+  const murahalinByCity = {};
+  CITIES.forEach(name=> murahalinByCity[name] = dep ? (dep.byCity[name]||0) : 0 );
+  const murahalinReadiness = dep && dep.readVals.length ? dep.readVals.reduce((a,b)=>a+b,0)/dep.readVals.length : 0;
+  const murahalin = { readiness: murahalinReadiness, byCity: murahalinByCity };
+  const crew = {};
+  CITIES.forEach(name=>{ crew[name] = (idx.crew[dateStr]||{})[name] || emptyCrew; });
+  return { stations, rac, trip, murahalin, crew, hasData: hasDataForDate(dateStr) };
+}
+
+function buildMonthAggregateReal(year, monthIndex){
+  const wks = getWeeksInMonth(year, monthIndex);
+  const parts = wks.map(w => buildFromDate(isoDate(w.start))).filter(p => p.hasData);
+  const n = parts.length;
+  if(n === 0){
+    const emptyStations = {}; CITIES.forEach(c=> emptyStations[c] = { flights:0,pax_count:0,pax_trips:0,buses:0,readiness:0,otp:0,safety:0 });
+    const emptyCrew = {}; CITIES.forEach(c=> emptyCrew[c] = { trips:0,count:0,buses:0,readiness:0 });
+    const emptyByCity = {}; CITIES.forEach(c=> emptyByCity[c] = 0);
+    return {
+      stations: emptyStations,
+      rac: { duration_hours:0, km:0, passenger:0, bus_trip:0, active_bus:0, total_bus:0 },
+      trip: { bookings:0, amount:0 },
+      murahalin: { readiness:0, byCity: emptyByCity },
+      crew: emptyCrew,
+      hasData: false
+    };
+  }
+  const stations = {};
+  CITIES.forEach(city=>{
+    stations[city] = {
+      flights: parts.reduce((a,p)=>a+p.stations[city].flights,0),
+      pax_count: parts.reduce((a,p)=>a+p.stations[city].pax_count,0),
+      pax_trips: parts.reduce((a,p)=>a+p.stations[city].pax_trips,0),
+      buses: parts[parts.length-1].stations[city].buses,
+      readiness: parts.reduce((a,p)=>a+p.stations[city].readiness,0)/n,
+      otp: parts.reduce((a,p)=>a+p.stations[city].otp,0)/n,
+      safety: parts.reduce((a,p)=>a+p.stations[city].safety,0)/n
+    };
+  });
+  const rac = {
+    duration_hours: parts.reduce((a,p)=>a+p.rac.duration_hours,0),
+    km: parts.reduce((a,p)=>a+p.rac.km,0),
+    passenger: parts.reduce((a,p)=>a+p.rac.passenger,0),
+    bus_trip: parts.reduce((a,p)=>a+p.rac.bus_trip,0),
+    active_bus: parts[parts.length-1].rac.active_bus, total_bus: parts[parts.length-1].rac.total_bus
+  };
+  const trip = {
+    bookings: parts.reduce((a,p)=>a+p.trip.bookings,0),
+    amount: parts.reduce((a,p)=>a+p.trip.amount,0)
+  };
+  const murahalinByCity = {};
+  CITIES.forEach(c=> murahalinByCity[c] = parts.reduce((a,p)=>a+p.murahalin.byCity[c],0) );
+  const murahalin = { readiness: parts.reduce((a,p)=>a+p.murahalin.readiness,0)/n, byCity: murahalinByCity };
+  const crew = {};
+  CITIES.forEach(c=>{
+    crew[c] = {
+      trips: parts.reduce((a,p)=>a+p.crew[c].trips,0),
+      count: parts[parts.length-1].crew[c].count, buses: parts[parts.length-1].crew[c].buses,
+      readiness: parts.reduce((a,p)=>a+p.crew[c].readiness,0)/n
+    };
+  });
+  return { stations, rac, trip, murahalin, crew, hasData: true };
+}
+
+const today = new Date();
+
+/* The report is compiled every Sunday for the week that just ended —
+   so the dashboard should open on that completed week by default,
+   not the brand-new week that started today. */
+function startOfWeek(d){ const s = new Date(d); s.setDate(d.getDate() - d.getDay()); s.setHours(0,0,0,0); return s; }
+const thisWeekStart = startOfWeek(today);
+const lastCompletedStart = new Date(thisWeekStart); lastCompletedStart.setDate(thisWeekStart.getDate() - 7);
+const REPORT_MONTH = { year: lastCompletedStart.getFullYear(), month: lastCompletedStart.getMonth() };
+const CURRENT_MONTH = { year: today.getFullYear(), month: today.getMonth() };
+
+const BASE_MONTH = monthKey(REPORT_MONTH.year, REPORT_MONTH.month) < monthKey(CURRENT_MONTH.year, CURRENT_MONTH.month)
+  ? REPORT_MONTH : CURRENT_MONTH;
+let viewYear = REPORT_MONTH.year;
+let viewMonth = REPORT_MONTH.month;
+let weeks = [];
+let selection = { type:"week", idx:0 };
+
+function isBeforeBaseMonth(y,m){ return monthKey(y,m) < monthKey(BASE_MONTH.year, BASE_MONTH.month); }
+
+function renderMonthControls(){
+  document.getElementById("monthName").textContent = `${monthNames[viewMonth]} ${viewYear}`;
+  const prevM = viewMonth-1<0? 11 : viewMonth-1;
+  const prevY = viewMonth-1<0? viewYear-1 : viewYear;
+  document.getElementById("prevMonthBtn").disabled = isBeforeBaseMonth(prevY, prevM);
+}
+
+function renderWeeks(){
+  weeks = getWeeksInMonth(viewYear, viewMonth);
+  const wrap = document.getElementById("weekList");
+  wrap.innerHTML = "";
+  let defaultIdx = null;
+  weeks.forEach((w,idx)=>{
+    if(w.start.getTime() === lastCompletedStart.getTime()) defaultIdx = idx;
+    const pill = document.createElement("div");
+    pill.className = "week-pill";
+    pill.innerHTML = `<span class="w-label">Week ${idx+1}</span><span class="w-dates">${fmtRange(w.start,w.end)}</span>`;
+    pill.onclick = ()=> selectWeek(idx);
+    pill.dataset.idx = idx;
+    wrap.appendChild(pill);
+  });
+  document.getElementById("fullMonthPill").onclick = selectFullMonth;
+  if(defaultIdx !== null){ selectWeek(defaultIdx); } else { selectFullMonth(); }
+}
+
+function clearActive(){
+  document.querySelectorAll(".week-pill").forEach(p=>p.classList.remove("active"));
+  document.getElementById("fullMonthPill").classList.remove("active");
+}
+
+function selectWeek(idx){
+  selection = { type:"week", idx };
+  clearActive();
+  document.querySelector(`.week-pill[data-idx="${idx}"]`).classList.add("active");
+  const w = weeks[idx];
+  document.getElementById("dateNote").textContent = fmtRange(w.start, w.end);
+  render();
+}
+
+function selectFullMonth(){
+  selection = { type:"month" };
+  clearActive();
+  document.getElementById("fullMonthPill").classList.add("active");
+  const first = new Date(viewYear, viewMonth, 1);
+  const last = new Date(viewYear, viewMonth+1, 0);
+  document.getElementById("dateNote").textContent = fmtRange(first,last);
+  render();
+}
+
+function shiftMonth(delta){
+  let m = viewMonth + delta;
+  let y = viewYear;
+  if(m < 0){ m = 11; y -= 1; }
+  if(m > 11){ m = 0; y += 1; }
+  if(isBeforeBaseMonth(y,m)) return;
+  viewMonth = m; viewYear = y;
+  renderMonthControls();
+  renderWeeks();
+}
+
+function currentAndPrevious(){
+  if(liveDataAvailable){
+    let current, previous;
+    if(selection.type === "week"){
+      const w = weeks[selection.idx];
+      current = buildFromDate(isoDate(w.start));
+      const prevStart = new Date(w.start); prevStart.setDate(prevStart.getDate()-7);
+      previous = buildFromDate(isoDate(prevStart));
+    } else {
+      current = buildMonthAggregateReal(viewYear, viewMonth);
+      const pm = viewMonth-1<0? 11: viewMonth-1;
+      const py = viewMonth-1<0? viewYear-1: viewYear;
+      previous = buildMonthAggregateReal(py, pm);
+    }
+    return { current, previous };
+  }
+  // fallback: sample data
+  let current, previous;
+  if(selection.type === "week"){
+    current = buildFromSeedMock(monthKey(viewYear,viewMonth)*10 + selection.idx);
+    if(selection.idx > 0){
+      previous = buildFromSeedMock(monthKey(viewYear,viewMonth)*10 + (selection.idx-1));
+    } else {
+      const pm = viewMonth-1<0? 11: viewMonth-1;
+      const py = viewMonth-1<0? viewYear-1: viewYear;
+      const pWeeks = getWeeksInMonth(py,pm);
+      previous = buildFromSeedMock(monthKey(py,pm)*10 + (pWeeks.length-1));
+    }
+  } else {
+    current = buildFullMonthMock(viewYear, viewMonth);
+    const pm = viewMonth-1<0? 11: viewMonth-1;
+    const py = viewMonth-1<0? viewYear-1: viewYear;
+    previous = buildFullMonthMock(py,pm);
+  }
+  return { current, previous };
+}
+
+function render(){
+  const { current: d, previous: p } = currentAndPrevious();
+
+  if(!liveDataAvailable){
+    showBanner("Live sheet unavailable right now — showing sample data.", "warn");
+  } else if(!d.hasData){
+    showBanner("No data submitted yet for this period.", "info");
+  } else {
+    showBanner(null);
+  }
+
+  // Stations
+  const body = document.getElementById("stationsBody");
+  body.innerHTML = "";
+  let totFlights=0, totPax=0, totTrips=0, totBuses=0, totRead=0, totOtp=0, totSafety=0;
+  const stationNames = Object.keys(d.stations);
+  stationNames.forEach(city=>{
+    const s = d.stations[city], ps = p.stations[city];
+    totFlights += s.flights; totPax += s.pax_count; totTrips += s.pax_trips; totBuses += s.buses;
+    totRead += s.readiness; totOtp += s.otp; totSafety += s.safety;
+    body.insertAdjacentHTML("beforeend", `
+      <tr>
+        <td>${city}</td>
+        <td>${fmt(s.flights)}</td>
+        <td>${fmt(s.pax_count)}</td>
+        <td>${fmt(s.pax_trips)}</td>
+        <td>${s.buses}</td>
+        <td class="muted">${s.readiness.toFixed(0)}%${trendArrow(s.readiness, ps.readiness, p.hasData)}</td>
+        <td class="muted">${s.otp.toFixed(0)}%</td>
+        <td class="muted">${s.safety.toFixed(1)}%</td>
+      </tr>`);
+  });
+  const n = stationNames.length;
+  body.insertAdjacentHTML("beforeend", `
+    <tr class="total-row">
+      <td>Total</td>
+      <td>${fmt(totFlights)}</td>
+      <td>${fmt(totPax)}</td>
+      <td>${fmt(totTrips)}</td>
+      <td>${totBuses}</td>
+      <td>${(totRead/n).toFixed(0)}%</td>
+      <td>${(totOtp/n).toFixed(0)}%</td>
+      <td>${(totSafety/n).toFixed(1)}%</td>
+    </tr>`);
+
+  // RAC
+  document.getElementById("racStats").innerHTML = `
+    <div class="stat"><div class="label">Total Duration</div><div class="val">${fmt(d.rac.duration_hours)} hrs</div></div>
+    <div class="stat"><div class="label">Total KM</div><div class="val">${fmt(d.rac.km)} km</div></div>
+    <div class="stat"><div class="label">Passengers</div><div class="val">${fmt(d.rac.passenger)}</div></div>
+    <div class="stat"><div class="label">Bus Trips</div><div class="val">${fmt(d.rac.bus_trip)}</div></div>
+    <div class="stat"><div class="label">Active Buses</div><div class="val">${d.rac.active_bus}</div></div>
+    <div class="stat"><div class="label">Total Buses</div><div class="val">${d.rac.total_bus}</div></div>
+  `;
+
+  // Trip.com
+  document.getElementById("tripStats").innerHTML = `
+    <div class="stat"><div class="label">Bookings</div><div class="val">${fmt(d.trip.bookings)}</div></div>
+    <div class="stat"><div class="label">Amount</div><div class="val">${money(d.trip.amount)}</div></div>
+  `;
+
+  // Deportees
+  const totalDeportees = CITIES.reduce((sum,c)=> sum + d.murahalin.byCity[c], 0);
+  document.getElementById("murahalinTop").innerHTML = `
+    <div class="stat"><div class="label">Total Deportees</div><div class="val">${fmt(totalDeportees)}</div></div>
+    <div class="stat"><div class="label">Serviceability</div><div class="val">${d.murahalin.readiness.toFixed(0)}%${trendArrow(d.murahalin.readiness, p.murahalin.readiness, p.hasData)}</div></div>
+  `;
+  const maxDep = Math.max(...CITIES.map(c=>d.murahalin.byCity[c]));
+  document.getElementById("murahalinChart").innerHTML = `
+    <div class="bar-chart">
+      ${CITIES.map(c=>{
+        const v = d.murahalin.byCity[c];
+        const h = Math.max(6, Math.round((v/maxDep)*140));
+        return `<div class="bar-col">
+                  <div class="bar-val">${fmt(v)}</div>
+                  <div class="bar" style="height:${h}px"></div>
+                  <div class="bar-name">${c}</div>
+                </div>`;
+      }).join("")}
+    </div>`;
+
+  // Crew Trips donut chart
+  const donutColors = ["#1d6fd6", "#1c4066", "#5b9bdb", "#8791a0"];
+  const totalTrips = CITIES.reduce((a,c)=>a+d.crew[c].trips,0);
+  let acc = 0;
+  const segments = CITIES.map((c,i)=>{
+    const v = d.crew[c].trips;
+    const pct = totalTrips ? (v/totalTrips)*100 : 0;
+    const seg = `${donutColors[i]} ${acc}% ${acc+pct}%`;
+    acc += pct;
+    return seg;
+  });
+  document.getElementById("crewPie").innerHTML = `
+    <div class="donut" style="background:conic-gradient(${segments.join(",")})">
+      <div class="donut-hole">
+        <div class="d-val">${fmt(totalTrips)}</div>
+        <div class="d-label">Crew Trips</div>
+      </div>
+    </div>
+    <div class="donut-legend">
+      ${CITIES.map((c,i)=>`
+        <div class="leg-row">
+          <span class="dot" style="background:${donutColors[i]}"></span>
+          ${c} <span class="leg-val">${fmt(d.crew[c].trips)}</span>
+        </div>`).join("")}
+    </div>`;
+
+  // Crew
+  document.getElementById("crewTable").innerHTML = CITIES.map(c=>{
+    const r = d.crew[c], pr = p.crew[c];
+    return `<tr>
+      <td>${c}</td><td>${fmt(r.count)}</td><td>${r.buses}</td>
+      <td>${r.readiness.toFixed(0)}%${trendArrow(r.readiness, pr.readiness, p.hasData)}</td>
+    </tr>`;
+  }).join("") + (()=>{
+    const totCount = CITIES.reduce((a,c)=>a+d.crew[c].count,0);
+    const totBuses = CITIES.reduce((a,c)=>a+d.crew[c].buses,0);
+    const avgRead = CITIES.reduce((a,c)=>a+d.crew[c].readiness,0)/CITIES.length;
+    return `<tr class="total-row">
+      <td>Total</td><td>${fmt(totCount)}</td><td>${totBuses}</td><td>${avgRead.toFixed(0)}%</td>
+    </tr>`;
+  })();
+}
+
+async function init(){
+  await fetchLiveData();
+  renderMonthControls();
+  renderWeeks();
+}
+init();
+</script>
+</body>
+</html>
