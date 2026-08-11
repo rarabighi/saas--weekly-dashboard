@@ -390,6 +390,9 @@ function showBanner(text, tone){
 
 function fmt(n){ return typeof n === "number" ? Math.round(n).toLocaleString("en-US") : n; }
 function money(n){ return "SAR " + Math.round(n).toLocaleString("en-US"); }
+/* Only for computed averages (Total rows, monthly averages) — never applied
+   to a single value someone typed directly in the sheet. */
+function roundPct(n){ return Math.round(n*10)/10; }
 
 /* deterministic light variation per week — placeholder only,
    remove once real weekly figures are wired in */
@@ -722,9 +725,9 @@ function render(){
         <td>${fmt(s.pax_count)}</td>
         <td>${fmt(s.pax_trips)}</td>
         <td>${s.buses}</td>
-        <td class="muted">${s.readiness.toFixed(0)}%${trendArrow(s.readiness, ps.readiness, p.hasData)}</td>
-        <td class="muted">${s.otp.toFixed(0)}%</td>
-        <td class="muted">${s.safety.toFixed(1)}%</td>
+        <td class="muted">${s.readiness}%${trendArrow(s.readiness, ps.readiness, p.hasData)}</td>
+        <td class="muted">${s.otp}%</td>
+        <td class="muted">${s.safety}%</td>
       </tr>`);
   });
   const n = stationNames.length;
@@ -735,9 +738,9 @@ function render(){
       <td>${fmt(totPax)}</td>
       <td>${fmt(totTrips)}</td>
       <td>${totBuses}</td>
-      <td>${(totRead/n).toFixed(0)}%</td>
-      <td>${(totOtp/n).toFixed(0)}%</td>
-      <td>${(totSafety/n).toFixed(1)}%</td>
+      <td>${roundPct(totRead/n)}%</td>
+      <td>${roundPct(totOtp/n)}%</td>
+      <td>${roundPct(totSafety/n)}%</td>
     </tr>`);
 
   // RAC
@@ -760,7 +763,7 @@ function render(){
   const totalDeportees = CITIES.reduce((sum,c)=> sum + d.murahalin.byCity[c], 0);
   document.getElementById("murahalinTop").innerHTML = `
     <div class="stat"><div class="label">Total Deportees</div><div class="val">${fmt(totalDeportees)}</div></div>
-    <div class="stat"><div class="label">Serviceability</div><div class="val">${d.murahalin.readiness.toFixed(0)}%${trendArrow(d.murahalin.readiness, p.murahalin.readiness, p.hasData)}</div></div>
+    <div class="stat"><div class="label">Serviceability</div><div class="val">${roundPct(d.murahalin.readiness)}%${trendArrow(d.murahalin.readiness, p.murahalin.readiness, p.hasData)}</div></div>
   `;
   const maxDep = Math.max(...CITIES.map(c=>d.murahalin.byCity[c]));
   document.getElementById("murahalinChart").innerHTML = `
@@ -807,14 +810,14 @@ function render(){
     const r = d.crew[c], pr = p.crew[c];
     return `<tr>
       <td>${c}</td><td>${fmt(r.count)}</td><td>${r.buses}</td>
-      <td>${r.readiness.toFixed(0)}%${trendArrow(r.readiness, pr.readiness, p.hasData)}</td>
+      <td>${r.readiness}%${trendArrow(r.readiness, pr.readiness, p.hasData)}</td>
     </tr>`;
   }).join("") + (()=>{
     const totCount = CITIES.reduce((a,c)=>a+d.crew[c].count,0);
     const totBuses = CITIES.reduce((a,c)=>a+d.crew[c].buses,0);
     const avgRead = CITIES.reduce((a,c)=>a+d.crew[c].readiness,0)/CITIES.length;
     return `<tr class="total-row">
-      <td>Total</td><td>${fmt(totCount)}</td><td>${totBuses}</td><td>${avgRead.toFixed(0)}%</td>
+      <td>Total</td><td>${fmt(totCount)}</td><td>${totBuses}</td><td>${roundPct(avgRead)}%</td>
     </tr>`;
   })();
 }
