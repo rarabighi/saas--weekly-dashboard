@@ -943,7 +943,7 @@ function render(){
       <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Total Pax Trip</span></div><div class="big-num">${fmt(totTrips)}</div></div>
       <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Total Pax Bus</span></div><div class="big-num">${totBuses}</div></div>
       <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${SHIELD_SVG}</span><span class="m-name">Pax Serviceability</span></div><div class="big-num">${roundPct(totRead/nStations)}%</div></div>
-      <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${CLOCK_SVG}</span><span class="m-name">OTP</span></div><div class="big-num">${roundPct(totOtp/nStations)}%</div></div>
+      <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${CLOCK_SVG}</span><span class="m-name">OTP</span></div><div class="big-num">${totOtp/nStations}%</div></div>
       <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${SHIELD_SVG}</span><span class="m-name">Safety Trip</span></div><div class="big-num">${roundPct(totSafety/nStations)}%</div></div>
     `;
   } else {
