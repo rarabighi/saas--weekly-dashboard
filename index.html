@@ -29,7 +29,7 @@
     --accent-dark:#15529f;
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
-  html,body{ height:100%; }
+  html,body{ height:100%; overflow-x:hidden; }
   body{
     font-family:'Inter', sans-serif;
     background:var(--gray-50);
@@ -42,11 +42,11 @@
 
   /* ===== Sidebar ===== */
   .sidebar{
-    width:270px; flex:0 0 270px;
+    width:225px; flex:0 0 225px;
     background:var(--navy-side);
     color:var(--white);
     display:flex; flex-direction:column;
-    padding:30px 24px;
+    padding:26px 18px;
     position:sticky; top:0; height:100vh; overflow-y:auto;
   }
   .brand{
@@ -59,6 +59,7 @@
     font-size:10.5px; letter-spacing:1px; color:rgba(255,255,255,0.45);
     font-weight:700; margin:0 0 10px 1px; text-transform:uppercase;
   }
+  .week-hint{ font-size:10.5px; color:rgba(255,255,255,0.4); margin:-6px 0 10px 1px; }
 
   .month-stepper{
     display:flex; align-items:center; justify-content:space-between;
@@ -108,7 +109,7 @@
   }
 
   /* ===== Main ===== */
-  .main{ flex:1; min-width:0; padding:30px 34px 56px; }
+  .main{ flex:1; min-width:0; padding:26px 20px 56px; }
 
   .topbar{
     display:flex; align-items:flex-start; justify-content:space-between;
@@ -124,23 +125,6 @@
     font-size:11px; font-weight:800; letter-spacing:.8px; text-transform:uppercase;
     color:var(--gray-500); margin-bottom:14px;
   }
-
-  /* ===== Stations table ===== */
-  .table-wrap{ overflow-x:auto; border:1px solid var(--gray-200); border-radius:10px; background:var(--white); }
-  table.data-table{ width:100%; border-collapse:collapse; min-width:620px; }
-  table.data-table th{
-    text-align:left; font-size:10.5px; font-weight:700; letter-spacing:.3px; text-transform:uppercase;
-    color:var(--gray-500); padding:12px 12px; border-bottom:1px solid var(--gray-200); white-space:nowrap;
-  }
-  table.data-table td{
-    padding:13px 12px; font-size:13.5px; font-weight:700; color:var(--accent-dark);
-    border-bottom:1px solid var(--gray-100); white-space:nowrap; font-variant-numeric:tabular-nums;
-  }
-  table.data-table tr:last-child td{ border-bottom:none; }
-  table.data-table td:first-child, table.data-table th:first-child{ font-weight:800; color:var(--navy-950); position:sticky; left:0; background:var(--white); }
-  table.data-table td.muted{ color:var(--accent-dark); font-weight:700; }
-  table.data-table tr.total-row td{ background:var(--gray-200); font-weight:800; color:var(--navy-950); border-top:2px solid var(--navy-side); }
-  table.data-table tr.total-row td:first-child{ background:var(--gray-200); color:var(--navy-950); }
 
   .trend{ font-size:10.5px; margin-left:6px; font-weight:800; }
   .trend.up{ color:var(--up); }
@@ -206,6 +190,131 @@
   .status-banner.warn{ background:#fdf3e7; color:#8a5a17; border-color:#f0d9ae; }
   .status-banner.info{ background:#eaf0f7; color:var(--navy-800); border-color:#cfdcea; }
 
+  /* ===== Quadrant layout ===== */
+  .quadrant-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:18px;
+  }
+  .quadrant{
+    background:var(--white); border:1px solid var(--gray-200); border-radius:12px;
+    padding:20px 22px; box-shadow:var(--shadow, 0 1px 2px rgba(12,35,64,0.05));
+    border-top:3px solid var(--gray-200);
+  }
+  #q-stations{ border-top-color:#0e7490; }
+  #q-trip-rac{ border-top-color:#1d6fd6; }
+  #q-deportees{ border-top-color:#b8790a; }
+  #q-crew{ border-top-color:#6b46c1; }
+  .quadrant-head{
+    display:flex; align-items:center; gap:9px; font-size:12px; font-weight:800;
+    letter-spacing:.6px; text-transform:uppercase; color:var(--navy-800);
+    padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid var(--gray-200);
+  }
+  .q-icon{
+    width:26px; height:26px; border-radius:7px; background:var(--navy-100); color:var(--navy-700);
+    display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  .q-icon svg{ width:14px; height:14px; }
+
+  .sub-section-label{
+    font-size:11px; font-weight:800; letter-spacing:.4px; text-transform:uppercase;
+    color:var(--gray-500); margin:18px 0 10px;
+  }
+  .sub-section-label:first-of-type{ margin-top:0; }
+  .sub-section-label.accent-rac, .sub-section-label.accent-trip{
+    font-size:13.5px; letter-spacing:.2px; text-transform:none;
+    display:flex; align-items:center; gap:7px;
+  }
+  .sub-section-label .lbl-icon{ width:16px; height:16px; flex:0 0 auto; }
+  .sub-section-label .lbl-icon svg{ width:100%; height:100%; }
+
+  /* ===== City tab selector (Overall + per-city) ===== */
+  .city-tabs{ display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px; }
+  .city-tab{
+    padding:7px 13px; border-radius:999px; background:var(--gray-100); border:1px solid var(--gray-200);
+    font-size:11.5px; font-weight:700; color:var(--navy-800); cursor:pointer; transition:background .15s ease, color .15s ease;
+  }
+  .city-tab:hover{ background:var(--gray-200); }
+  .city-tab.active{ background:var(--navy-700); border-color:var(--navy-700); color:var(--white); }
+
+  /* ===== Contained overview table (scrolls within its own box only) ===== */
+  .table-wrap{ overflow-x:auto; border:1px solid var(--gray-200); border-radius:10px; background:var(--white); }
+  table.data-table{ width:100%; border-collapse:collapse; min-width:560px; }
+  table.data-table th{
+    text-align:left; font-size:10px; font-weight:700; letter-spacing:.3px; text-transform:uppercase;
+    color:var(--gray-500); padding:10px 10px; border-bottom:1px solid var(--gray-200); white-space:nowrap;
+  }
+  table.data-table td{
+    padding:11px 10px; font-size:13px; font-weight:700; color:var(--accent-dark);
+    border-bottom:1px solid var(--gray-100); white-space:nowrap; font-variant-numeric:tabular-nums;
+  }
+  table.data-table tr:last-child td{ border-bottom:none; }
+  table.data-table td:first-child, table.data-table th:first-child{ font-weight:800; color:var(--navy-950); position:sticky; left:0; background:var(--white); }
+  table.data-table tr.total-row td{ background:var(--gray-200); font-weight:800; color:var(--navy-950); border-top:2px solid var(--navy-side); }
+  table.data-table tr.total-row td:first-child{ background:var(--gray-200); color:var(--navy-950); }
+
+  /* ===== Station flight cards ===== */
+  .station-cards{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .flight-card{
+    background:var(--gray-50); border:1px solid var(--gray-200); border-radius:10px; padding:16px 18px;
+  }
+  .flight-card.total-card{ grid-column:1 / -1; background:var(--gray-200); }
+  .flight-card .tag{
+    font-size:10px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#b8790a;
+    margin-bottom:10px;
+  }
+  .flight-card .code-row{ display:flex; align-items:center; gap:9px; margin-bottom:12px; }
+  .flight-card .icon-circle{
+    width:26px; height:26px; border-radius:50%; background:var(--navy-100); color:var(--navy-700);
+    display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  .flight-card .icon-circle svg{ width:13px; height:13px; }
+  .flight-card .code{ font-size:13.5px; font-weight:800; color:var(--navy-950); }
+  .flight-card .big-num{ font-size:26px; font-weight:800; color:var(--accent-dark); line-height:1.15; word-break:break-word; overflow-wrap:anywhere; }
+  .flight-card .big-num-label{ font-size:10.5px; font-weight:700; color:var(--gray-500); margin-top:4px; text-transform:uppercase; letter-spacing:.3px; }
+  .flight-card .sub-metrics{
+    display:flex; flex-direction:column; gap:9px; margin-top:14px; padding-top:14px;
+    border-top:1px solid var(--gray-200);
+  }
+  .flight-card .sub-metrics > div{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+  .flight-card .sub-metrics .m-label{ font-size:10.5px; font-weight:700; color:var(--gray-500); text-transform:uppercase; letter-spacing:.2px; white-space:nowrap; }
+  .flight-card .sub-metrics .m-val{ font-size:13px; font-weight:800; color:var(--navy-950); text-align:right; overflow-wrap:anywhere; }
+
+  /* ===== Generic bordered metric cards (RAC / Trip.com) ===== */
+  .metric-cards{ display:grid; grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); gap:14px; }
+  .metric-card{
+    background:var(--gray-50); border:1px solid var(--gray-200); border-radius:10px; padding:14px 16px;
+    min-width:0;
+  }
+  .metric-card .tag{
+    font-size:10px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#b8790a;
+    margin-bottom:10px;
+  }
+  .metric-card .code-row{ display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .metric-card .icon-circle{
+    width:22px; height:22px; border-radius:50%; background:var(--navy-100); color:var(--navy-700);
+    display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  .metric-card .icon-circle svg{ width:11px; height:11px; }
+  .metric-card .m-name{ font-size:11.5px; font-weight:700; color:var(--navy-800); }
+
+  /* ===== Section accent colors (icons + labels only — numbers stay consistent) ===== */
+  .q-icon.acc-stations{ background:#0e7490; color:var(--white); }
+  .q-icon.acc-rac{ background:#1d6fd6; color:var(--white); }
+  .q-icon.acc-deportees{ background:#b8790a; color:var(--white); }
+  .q-icon.acc-crew{ background:#6b46c1; color:var(--white); }
+
+  .sub-section-label.accent-rac{ color:#1d6fd6; }
+  .sub-section-label.accent-trip{ color:#0d7a5f; }
+  .metric-card .big-num{ font-size:19px; font-weight:800; color:var(--accent-dark); line-height:1.15; word-break:break-word; overflow-wrap:anywhere; }
+
+  /* Prevent any grid/flex child from forcing horizontal page scroll */
+  .quadrant, .flight-card, .metric-card, .sub-table, .donut-wrap, table{ min-width:0; }
+  .sub-table{ overflow-x:auto; }
+
+  @media (max-width: 860px){
+    .quadrant-grid{ grid-template-columns:1fr; }
+    .station-cards{ grid-template-columns:1fr; }
+  }
+
   @media (max-width: 860px){
     .app{ flex-direction:column; }
     .sidebar{ width:100%; flex:none; height:auto; position:relative; }
@@ -230,6 +339,7 @@
     </div>
 
     <div class="side-label">Data View</div>
+    <div class="week-hint">Select one or more weeks</div>
     <div class="full-month-pill" id="fullMonthPill">
       <span class="w-label">Monthly Overall</span>
     </div>
@@ -250,54 +360,65 @@
     </div>
     <div class="status-banner" id="statusBanner" style="display:none;"></div>
 
-    <div class="section" id="stations">
-      <div class="section-title">Stations</div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Station</th>
-              <th>Flights</th>
-              <th>Passengers</th>
-              <th>Pax Trip</th>
-              <th>Pax Bus</th>
-              <th>Pax Serviceability</th>
-              <th>OTP</th>
-              <th>Safety Trip</th>
-            </tr>
-          </thead>
-          <tbody id="stationsBody"></tbody>
-        </table>
-      </div>
-    </div>
+    <div class="quadrant-grid">
 
-    <div class="section" id="rac">
-      <div class="project">
-        <div class="project-head"><h3>RAC Shuttling</h3></div>
-        <div class="stat-row" id="racStats"></div>
+      <div class="quadrant" id="q-stations">
+        <div class="quadrant-head">
+          <span class="q-icon acc-stations"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 12 L14 12.5 L13 21 L12 17 L11 21 L10 12.5 L3 12 L10 9 Z"/></svg></span>
+          Stations
+        </div>
+        <div class="city-tabs" id="stationCityTabs"></div>
+        <div id="stationsOverallView">
+          <div class="sub-section-label">Flights by station</div>
+          <div class="chart-wrap" id="stationsFlightChart"></div>
+          <div class="sub-section-label">Totals</div>
+          <div class="metric-cards" id="stationsOverallTotals"></div>
+        </div>
+        <div class="metric-cards" id="stationSingleView" style="display:none;"></div>
       </div>
 
-      <div class="project">
-        <div class="project-head"><h3>Trip.com</h3></div>
-        <div class="stat-row" id="tripStats"></div>
+      <div class="quadrant" id="q-trip-rac">
+        <div class="quadrant-head">
+          <span class="q-icon acc-rac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          Trip.com &amp; RAC Shuttling
+        </div>
+        <div class="sub-section-label accent-rac"><span class="lbl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="10" rx="2"/><path d="M3 12h18"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg></span>RAC Shuttling</div>
+        <div class="metric-cards" id="racStats"></div>
+        <div class="sub-section-label accent-trip"><span class="lbl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M10 6v12" stroke-dasharray="2 3"/></svg></span>Trip.com</div>
+        <div class="metric-cards" id="tripStats"></div>
       </div>
 
-      <div class="project">
-        <div class="project-head"><h3>Deportees</h3></div>
-        <div class="stat-row" id="murahalinTop"></div>
+      <div class="quadrant" id="q-deportees">
+        <div class="quadrant-head">
+          <span class="q-icon acc-deportees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l4-4-4-4"/><path d="M14 12H3"/></svg></span>
+          Deportees
+        </div>
+        <div class="metric-cards" id="murahalinTop"></div>
         <div class="chart-wrap" id="murahalinChart"></div>
-      </div>
-
-      <div class="project">
-        <div class="project-head"><h3>CREW</h3></div>
-        <div class="donut-wrap" id="crewPie"></div>
+        <div class="sub-section-label">Serviceability by city</div>
         <div class="sub-table">
           <table>
-            <thead><tr><th>City</th><th>Crew Count</th><th>Crew Buses</th><th>Crew Serviceability</th></tr></thead>
-            <tbody id="crewTable"></tbody>
+            <thead><tr><th>City</th><th>Deportees</th><th>Serviceability</th></tr></thead>
+            <tbody id="murahalinTable"></tbody>
           </table>
         </div>
       </div>
+
+      <div class="quadrant" id="q-crew">
+        <div class="quadrant-head">
+          <span class="q-icon acc-crew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M15 14.8c2.6.2 4.5 2.1 4.5 5.2"/></svg></span>
+          Crew
+        </div>
+        <div class="city-tabs" id="crewCityTabs"></div>
+        <div id="crewOverallView">
+          <div class="sub-section-label">Crew trips by city</div>
+          <div class="donut-wrap" id="crewPie"></div>
+          <div class="sub-section-label">Totals</div>
+          <div class="metric-cards" id="crewTop"></div>
+        </div>
+        <div class="metric-cards" id="crewSingleView" style="display:none;"></div>
+      </div>
+
     </div>
   </main>
 </div>
@@ -317,7 +438,7 @@ const BASE = {
   },
   rac: { duration_hours: 1240, km: 38500, passenger: 9640, bus_trip: 812, active_bus: 22, total_bus: 26 },
   trip: { bookings: 1284, amount: 512600 },
-  murahalin: { readiness: 91, byCity: { "Jeddah":1180, "Dammam":540, "Madinah":410, "Riyadh":990 } },
+  murahalin: { readiness: 91, byCity: { "Jeddah":1180, "Dammam":540, "Madinah":410, "Riyadh":990 }, byCityReadiness: { "Jeddah":92, "Dammam":90, "Madinah":89, "Riyadh":93 } },
   crew: {
     "Jeddah":  { trips: 96, count: 340, buses: 10, readiness: 93 },
     "Riyadh":  { trips: 84, count: 300, buses: 8,  readiness: 90 },
@@ -326,7 +447,22 @@ const BASE = {
   }
 };
 const CITIES = ["Jeddah","Dammam","Madinah","Riyadh"];
+const STATION_DISPLAY_ORDER = ["Jeddah","Riyadh","Dammam","Madinah"];
 const CODE_TO_NAME = { JED:"Jeddah", DMM:"Dammam", RUH:"Riyadh", MED:"Madinah" };
+/* Short display labels used everywhere a city name is shown in the UI */
+const NAME_TO_CODE = { Jeddah:"JED", Riyadh:"RUH", Dammam:"DMM", Madinah:"MED" };
+function cityLabel(name){ return NAME_TO_CODE[name] || name; }
+
+/* ---- Icons (shared across sections) ---- */
+const PLANE_SVG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 12 L14 12.5 L13 21 L12 17 L11 21 L10 12.5 L3 12 L10 9 Z"/></svg>`;
+const BUS_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="10" rx="2"/><path d="M3 12h18"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg>`;
+const CLOCK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>`;
+const PEOPLE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M15 14.8c2.6.2 4.5 2.1 4.5 5.2"/></svg>`;
+const USERS_SVG = PEOPLE_SVG;
+const SHIELD_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>`;
+const EXIT_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l4-4-4-4"/><path d="M14 12H3"/></svg>`;
+const TICKET_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M10 6v12" stroke-dasharray="2 3"/></svg>`;
+const TRIP_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1.6"/><path d="M6.5 18 Q12 6 18.5 6" stroke-dasharray="2 3"/><path d="M15.5 3l3 3-3 3"/></svg>`;
 const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxtHeaUBmxpxzy0DRuk7KUQlolg9FqR2tV0pHK2I9Wy1dlIgEvTKlBKLI4EIB_vS-sf/exec";
 
 let liveDataAvailable = false;
@@ -356,8 +492,9 @@ function buildIndices(json){
   });
   (json.Deportees||[]).forEach(r=>{
     const d = r["Week Start"], name = CODE_TO_NAME[r["City"]] || r["City"];
-    idx.deportees[d] = idx.deportees[d] || { byCity:{}, readVals:[] };
+    idx.deportees[d] = idx.deportees[d] || { byCity:{}, byCityReadiness:{}, readVals:[] };
     idx.deportees[d].byCity[name] = num(r["Deportees"]);
+    idx.deportees[d].byCityReadiness[name] = num(r["Serviceability"]);
     idx.deportees[d].readVals.push(num(r["Serviceability"]));
   });
   (json.Crew||[]).forEach(r=>{
@@ -449,8 +586,9 @@ function buildFromSeedMock(seed){
   };
   const trip = { bookings: BASE.trip.bookings*s, amount: BASE.trip.amount*s };
   const murahalinByCity = {};
-  CITIES.forEach(c=> murahalinByCity[c] = BASE.murahalin.byCity[c]*s );
-  const murahalin = { readiness: pctAdj(BASE.murahalin.readiness, seed), byCity: murahalinByCity };
+  const murahalinByCityReadiness = {};
+  CITIES.forEach(c=>{ murahalinByCity[c] = BASE.murahalin.byCity[c]*s; murahalinByCityReadiness[c] = pctAdj(BASE.murahalin.byCityReadiness[c], seed); });
+  const murahalin = { readiness: pctAdj(BASE.murahalin.readiness, seed), byCity: murahalinByCity, byCityReadiness: murahalinByCityReadiness };
   const crew = {};
   CITIES.forEach(c=>{
     const r = BASE.crew[c];
@@ -459,10 +597,9 @@ function buildFromSeedMock(seed){
   return { stations, rac, trip, murahalin, crew, hasData:true };
 }
 
-/* Aggregate a full month from sample data: sums for counts, averages for percentages */
-function buildFullMonthMock(year, monthIndex){
-  const wks = getWeeksInMonth(year, monthIndex);
-  const parts = wks.map(w => buildFromSeedMock(monthKey(year,monthIndex)*10 + w.index));
+/* Aggregate sample data across an arbitrary list of week-seeds: sums for counts, averages for percentages */
+function buildAggregateFromSeedsMock(seeds){
+  const parts = seeds.map(buildFromSeedMock);
   const n = parts.length;
   const stations = {};
   Object.keys(BASE.stations).forEach(city=>{
@@ -488,8 +625,12 @@ function buildFullMonthMock(year, monthIndex){
     amount: parts.reduce((a,p)=>a+p.trip.amount,0)
   };
   const murahalinByCity = {};
-  CITIES.forEach(c=> murahalinByCity[c] = parts.reduce((a,p)=>a+p.murahalin.byCity[c],0) );
-  const murahalin = { readiness: parts.reduce((a,p)=>a+p.murahalin.readiness,0)/n, byCity: murahalinByCity };
+  const murahalinByCityReadiness = {};
+  CITIES.forEach(c=>{
+    murahalinByCity[c] = parts.reduce((a,p)=>a+p.murahalin.byCity[c],0);
+    murahalinByCityReadiness[c] = parts.reduce((a,p)=>a+p.murahalin.byCityReadiness[c],0)/n;
+  });
+  const murahalin = { readiness: parts.reduce((a,p)=>a+p.murahalin.readiness,0)/n, byCity: murahalinByCity, byCityReadiness: murahalinByCityReadiness };
   const crew = {};
   CITIES.forEach(c=>{
     crew[c] = {
@@ -499,6 +640,11 @@ function buildFullMonthMock(year, monthIndex){
     };
   });
   return { stations, rac, trip, murahalin, crew, hasData:true };
+}
+
+function buildFullMonthMock(year, monthIndex){
+  const wks = getWeeksInMonth(year, monthIndex);
+  return buildAggregateFromSeedsMock(wks.map(w => monthKey(year,monthIndex)*10 + w.index));
 }
 
 /* ---- Live-data builders: read from the indices built out of the Sheet ---- */
@@ -519,27 +665,31 @@ function buildFromDate(dateStr){
   const trip = idx.trip[dateStr] || { bookings:0, amount:0 };
   const dep = idx.deportees[dateStr];
   const murahalinByCity = {};
-  CITIES.forEach(name=> murahalinByCity[name] = dep ? (dep.byCity[name]||0) : 0 );
+  const murahalinByCityReadiness = {};
+  CITIES.forEach(name=>{
+    murahalinByCity[name] = dep ? (dep.byCity[name]||0) : 0;
+    murahalinByCityReadiness[name] = dep ? (dep.byCityReadiness[name]||0) : 0;
+  });
   const murahalinReadiness = dep && dep.readVals.length ? dep.readVals.reduce((a,b)=>a+b,0)/dep.readVals.length : 0;
-  const murahalin = { readiness: murahalinReadiness, byCity: murahalinByCity };
+  const murahalin = { readiness: murahalinReadiness, byCity: murahalinByCity, byCityReadiness: murahalinByCityReadiness };
   const crew = {};
   CITIES.forEach(name=>{ crew[name] = (idx.crew[dateStr]||{})[name] || emptyCrew; });
   return { stations, rac, trip, murahalin, crew, hasData: hasDataForDate(dateStr) };
 }
 
-function buildMonthAggregateReal(year, monthIndex){
-  const wks = getWeeksInMonth(year, monthIndex);
-  const parts = wks.map(w => buildFromDate(isoDate(w.start))).filter(p => p.hasData);
+function buildAggregateFromDatesReal(dateStrs){
+  const parts = dateStrs.map(buildFromDate).filter(p => p.hasData);
   const n = parts.length;
   if(n === 0){
     const emptyStations = {}; CITIES.forEach(c=> emptyStations[c] = { flights:0,pax_count:0,pax_trips:0,buses:0,readiness:0,otp:0,safety:0 });
     const emptyCrew = {}; CITIES.forEach(c=> emptyCrew[c] = { trips:0,count:0,buses:0,readiness:0 });
     const emptyByCity = {}; CITIES.forEach(c=> emptyByCity[c] = 0);
+    const emptyByCityReadiness = {}; CITIES.forEach(c=> emptyByCityReadiness[c] = 0);
     return {
       stations: emptyStations,
       rac: { duration_hours:0, km:0, passenger:0, bus_trip:0, active_bus:0, total_bus:0 },
       trip: { bookings:0, amount:0 },
-      murahalin: { readiness:0, byCity: emptyByCity },
+      murahalin: { readiness:0, byCity: emptyByCity, byCityReadiness: emptyByCityReadiness },
       crew: emptyCrew,
       hasData: false
     };
@@ -568,8 +718,12 @@ function buildMonthAggregateReal(year, monthIndex){
     amount: parts.reduce((a,p)=>a+p.trip.amount,0)
   };
   const murahalinByCity = {};
-  CITIES.forEach(c=> murahalinByCity[c] = parts.reduce((a,p)=>a+p.murahalin.byCity[c],0) );
-  const murahalin = { readiness: parts.reduce((a,p)=>a+p.murahalin.readiness,0)/n, byCity: murahalinByCity };
+  const murahalinByCityReadiness = {};
+  CITIES.forEach(c=>{
+    murahalinByCity[c] = parts.reduce((a,p)=>a+p.murahalin.byCity[c],0);
+    murahalinByCityReadiness[c] = parts.reduce((a,p)=>a+p.murahalin.byCityReadiness[c],0)/n;
+  });
+  const murahalin = { readiness: parts.reduce((a,p)=>a+p.murahalin.readiness,0)/n, byCity: murahalinByCity, byCityReadiness: murahalinByCityReadiness };
   const crew = {};
   CITIES.forEach(c=>{
     crew[c] = {
@@ -579,6 +733,11 @@ function buildMonthAggregateReal(year, monthIndex){
     };
   });
   return { stations, rac, trip, murahalin, crew, hasData: true };
+}
+
+function buildMonthAggregateReal(year, monthIndex){
+  const wks = getWeeksInMonth(year, monthIndex);
+  return buildAggregateFromDatesReal(wks.map(w => isoDate(w.start)));
 }
 
 const today = new Date();
@@ -597,7 +756,9 @@ const BASE_MONTH = monthKey(REPORT_MONTH.year, REPORT_MONTH.month) < monthKey(CU
 let viewYear = REPORT_MONTH.year;
 let viewMonth = REPORT_MONTH.month;
 let weeks = [];
-let selection = { type:"week", idx:0 };
+let selection = { type:"week", indices:[0] };
+let stationCityFilter = "Overall";
+let crewCityFilter = "Overall";
 
 function isBeforeBaseMonth(y,m){ return monthKey(y,m) < monthKey(BASE_MONTH.year, BASE_MONTH.month); }
 
@@ -618,7 +779,7 @@ function renderWeeks(){
     const pill = document.createElement("div");
     pill.className = "week-pill";
     pill.innerHTML = `<span class="w-label">Week ${idx+1}</span><span class="w-dates">${fmtRange(w.start,w.end)}</span>`;
-    pill.onclick = ()=> selectWeek(idx);
+    pill.onclick = ()=> toggleWeek(idx);
     pill.dataset.idx = idx;
     wrap.appendChild(pill);
   });
@@ -631,22 +792,50 @@ function clearActive(){
   document.getElementById("fullMonthPill").classList.remove("active");
 }
 
-function selectWeek(idx){
-  selection = { type:"week", idx };
+function updateSelectionUI(){
   clearActive();
-  document.querySelector(`.week-pill[data-idx="${idx}"]`).classList.add("active");
-  const w = weeks[idx];
-  document.getElementById("dateNote").textContent = fmtRange(w.start, w.end);
+  if(selection.type === "week"){
+    const idxs = [...selection.indices].sort((a,b)=>a-b);
+    idxs.forEach(idx=>{
+      const el = document.querySelector(`.week-pill[data-idx="${idx}"]`);
+      if(el) el.classList.add("active");
+    });
+    const first = weeks[idxs[0]], last = weeks[idxs[idxs.length-1]];
+    if(idxs.length === 1){
+      document.getElementById("dateNote").textContent = fmtRange(first.start, first.end);
+    } else {
+      document.getElementById("dateNote").textContent = `${fmtRange(first.start,last.end)} · ${idxs.length} weeks`;
+    }
+  } else {
+    document.getElementById("fullMonthPill").classList.add("active");
+    const monthFirst = new Date(viewYear, viewMonth, 1);
+    const monthLast = new Date(viewYear, viewMonth+1, 0);
+    document.getElementById("dateNote").textContent = fmtRange(monthFirst, monthLast);
+  }
+}
+
+function selectWeek(idx){
+  selection = { type:"week", indices:[idx] };
+  updateSelectionUI();
+  render();
+}
+
+function toggleWeek(idx){
+  if(selection.type !== "week"){ selectWeek(idx); return; }
+  const pos = selection.indices.indexOf(idx);
+  if(pos === -1){
+    selection.indices.push(idx);
+  } else {
+    if(selection.indices.length === 1) return; // always keep at least one week selected
+    selection.indices.splice(pos, 1);
+  }
+  updateSelectionUI();
   render();
 }
 
 function selectFullMonth(){
   selection = { type:"month" };
-  clearActive();
-  document.getElementById("fullMonthPill").classList.add("active");
-  const first = new Date(viewYear, viewMonth, 1);
-  const last = new Date(viewYear, viewMonth+1, 0);
-  document.getElementById("dateNote").textContent = fmtRange(first,last);
+  updateSelectionUI();
   render();
 }
 
@@ -665,10 +854,17 @@ function currentAndPrevious(){
   if(liveDataAvailable){
     let current, previous;
     if(selection.type === "week"){
-      const w = weeks[selection.idx];
-      current = buildFromDate(isoDate(w.start));
-      const prevStart = new Date(w.start); prevStart.setDate(prevStart.getDate()-7);
-      previous = buildFromDate(isoDate(prevStart));
+      const idxs = [...selection.indices].sort((a,b)=>a-b);
+      const dateStrs = idxs.map(i => isoDate(weeks[i].start));
+      current = buildAggregateFromDatesReal(dateStrs);
+      const k = idxs.length;
+      const earliestStart = weeks[idxs[0]].start;
+      const prevDateStrs = [];
+      for(let i=1;i<=k;i++){
+        const dt = new Date(earliestStart); dt.setDate(dt.getDate() - 7*i);
+        prevDateStrs.push(isoDate(dt));
+      }
+      previous = buildAggregateFromDatesReal(prevDateStrs);
     } else {
       current = buildMonthAggregateReal(viewYear, viewMonth);
       const pm = viewMonth-1<0? 11: viewMonth-1;
@@ -680,15 +876,12 @@ function currentAndPrevious(){
   // fallback: sample data
   let current, previous;
   if(selection.type === "week"){
-    current = buildFromSeedMock(monthKey(viewYear,viewMonth)*10 + selection.idx);
-    if(selection.idx > 0){
-      previous = buildFromSeedMock(monthKey(viewYear,viewMonth)*10 + (selection.idx-1));
-    } else {
-      const pm = viewMonth-1<0? 11: viewMonth-1;
-      const py = viewMonth-1<0? viewYear-1: viewYear;
-      const pWeeks = getWeeksInMonth(py,pm);
-      previous = buildFromSeedMock(monthKey(py,pm)*10 + (pWeeks.length-1));
-    }
+    const idxs = [...selection.indices].sort((a,b)=>a-b);
+    const currentSeeds = idxs.map(i => monthKey(viewYear,viewMonth)*10 + i);
+    current = buildAggregateFromSeedsMock(currentSeeds);
+    const k = idxs.length;
+    const previousSeeds = idxs.map(i => monthKey(viewYear,viewMonth)*10 + i - k);
+    previous = buildAggregateFromSeedsMock(previousSeeds);
   } else {
     current = buildFullMonthMock(viewYear, viewMonth);
     const pm = viewMonth-1<0? 11: viewMonth-1;
@@ -710,60 +903,87 @@ function render(){
   }
 
   // Stations
-  const body = document.getElementById("stationsBody");
-  body.innerHTML = "";
+  const stationTabsWrap = document.getElementById("stationCityTabs");
+  stationTabsWrap.innerHTML = ["Overall", ...STATION_DISPLAY_ORDER].map(name=>
+    `<div class="city-tab${stationCityFilter===name?' active':''}" data-city="${name}">${cityLabel(name)}</div>`
+  ).join("");
+  stationTabsWrap.querySelectorAll(".city-tab").forEach(el=>{
+    el.onclick = ()=>{ stationCityFilter = el.dataset.city; render(); };
+  });
+
   let totFlights=0, totPax=0, totTrips=0, totBuses=0, totRead=0, totOtp=0, totSafety=0;
-  const stationNames = Object.keys(d.stations);
-  stationNames.forEach(city=>{
-    const s = d.stations[city], ps = p.stations[city];
+  STATION_DISPLAY_ORDER.forEach(city=>{
+    const s = d.stations[city];
     totFlights += s.flights; totPax += s.pax_count; totTrips += s.pax_trips; totBuses += s.buses;
     totRead += s.readiness; totOtp += s.otp; totSafety += s.safety;
-    body.insertAdjacentHTML("beforeend", `
-      <tr>
-        <td>${city}</td>
-        <td>${fmt(s.flights)}</td>
-        <td>${fmt(s.pax_count)}</td>
-        <td>${fmt(s.pax_trips)}</td>
-        <td>${s.buses}</td>
-        <td class="muted">${s.readiness}%${trendArrow(s.readiness, ps.readiness, p.hasData)}</td>
-        <td class="muted">${s.otp}%</td>
-        <td class="muted">${s.safety}%</td>
-      </tr>`);
   });
-  const n = stationNames.length;
-  body.insertAdjacentHTML("beforeend", `
-    <tr class="total-row">
-      <td>Total</td>
-      <td>${fmt(totFlights)}</td>
-      <td>${fmt(totPax)}</td>
-      <td>${fmt(totTrips)}</td>
-      <td>${totBuses}</td>
-      <td>${roundPct(totRead/n)}%</td>
-      <td>${roundPct(totOtp/n)}%</td>
-      <td>${roundPct(totSafety/n)}%</td>
-    </tr>`);
+  const nStations = STATION_DISPLAY_ORDER.length;
+
+  if(stationCityFilter === "Overall"){
+    document.getElementById("stationsOverallView").style.display = "";
+    document.getElementById("stationSingleView").style.display = "none";
+
+    const maxFlights = Math.max(...STATION_DISPLAY_ORDER.map(c=>d.stations[c].flights));
+    document.getElementById("stationsFlightChart").innerHTML = `
+      <div class="bar-chart">
+        ${STATION_DISPLAY_ORDER.map(city=>{
+          const v = d.stations[city].flights;
+          const h = Math.max(6, Math.round((v/maxFlights)*140));
+          return `<div class="bar-col">
+                    <div class="bar-val">${fmt(v)}</div>
+                    <div class="bar" style="height:${h}px"></div>
+                    <div class="bar-name">${cityLabel(city)}</div>
+                  </div>`;
+        }).join("")}
+      </div>`;
+
+    document.getElementById("stationsOverallTotals").innerHTML = `
+      <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${PLANE_SVG}</span><span class="m-name">Total Flights</span></div><div class="big-num">${fmt(totFlights)}</div></div>
+      <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${PEOPLE_SVG}</span><span class="m-name">Total Passengers</span></div><div class="big-num">${fmt(totPax)}</div></div>
+      <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Total Pax Trip</span></div><div class="big-num">${fmt(totTrips)}</div></div>
+      <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Total Pax Bus</span></div><div class="big-num">${totBuses}</div></div>
+      <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${SHIELD_SVG}</span><span class="m-name">Pax Serviceability</span></div><div class="big-num">${roundPct(totRead/nStations)}%</div></div>
+      <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${CLOCK_SVG}</span><span class="m-name">OTP</span></div><div class="big-num">${roundPct(totOtp/nStations)}%</div></div>
+      <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${SHIELD_SVG}</span><span class="m-name">Safety Trip</span></div><div class="big-num">${roundPct(totSafety/nStations)}%</div></div>
+    `;
+  } else {
+    document.getElementById("stationsOverallView").style.display = "none";
+    const singleWrap = document.getElementById("stationSingleView");
+    singleWrap.style.display = "";
+    const city = stationCityFilter;
+    const s = d.stations[city], ps = p.stations[city];
+    singleWrap.innerHTML = `
+      <div class="metric-card"><div class="tag">${cityLabel(city)}</div><div class="code-row"><span class="icon-circle">${PLANE_SVG}</span><span class="m-name">Flights</span></div><div class="big-num">${fmt(s.flights)}</div></div>
+      <div class="metric-card"><div class="tag">${cityLabel(city)}</div><div class="code-row"><span class="icon-circle">${PEOPLE_SVG}</span><span class="m-name">Passengers</span></div><div class="big-num">${fmt(s.pax_count)}</div></div>
+      <div class="metric-card"><div class="tag">${cityLabel(city)}</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Pax Trip</span></div><div class="big-num">${fmt(s.pax_trips)}</div></div>
+      <div class="metric-card"><div class="tag">${cityLabel(city)}</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Pax Bus</span></div><div class="big-num">${s.buses}</div></div>
+      <div class="metric-card"><div class="tag">${cityLabel(city)}</div><div class="code-row"><span class="icon-circle">${SHIELD_SVG}</span><span class="m-name">Pax Serviceability</span></div><div class="big-num">${s.readiness}%${trendArrow(s.readiness, ps.readiness, p.hasData)}</div></div>
+      <div class="metric-card"><div class="tag">${cityLabel(city)}</div><div class="code-row"><span class="icon-circle">${CLOCK_SVG}</span><span class="m-name">OTP</span></div><div class="big-num">${s.otp}%</div></div>
+      <div class="metric-card"><div class="tag">${cityLabel(city)}</div><div class="code-row"><span class="icon-circle">${SHIELD_SVG}</span><span class="m-name">Safety Trip</span></div><div class="big-num">${s.safety}%</div></div>
+    `;
+  }
 
   // RAC
   document.getElementById("racStats").innerHTML = `
-    <div class="stat"><div class="label">Total Duration</div><div class="val">${fmt(d.rac.duration_hours)} hrs</div></div>
-    <div class="stat"><div class="label">Total KM</div><div class="val">${fmt(d.rac.km)} km</div></div>
-    <div class="stat"><div class="label">Passengers</div><div class="val">${fmt(d.rac.passenger)}</div></div>
-    <div class="stat"><div class="label">Bus Trips</div><div class="val">${fmt(d.rac.bus_trip)}</div></div>
-    <div class="stat"><div class="label">Active Buses</div><div class="val">${d.rac.active_bus}</div></div>
-    <div class="stat"><div class="label">Total Buses</div><div class="val">${d.rac.total_bus}</div></div>
+    <div class="metric-card"><div class="tag">RAC</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Bus Trips</span></div><div class="big-num">${fmt(d.rac.bus_trip)}</div></div>
+    <div class="metric-card"><div class="tag">RAC</div><div class="code-row"><span class="icon-circle">${PEOPLE_SVG}</span><span class="m-name">Passengers</span></div><div class="big-num">${fmt(d.rac.passenger)}</div></div>
+    <div class="metric-card"><div class="tag">RAC</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Total KM</span></div><div class="big-num">${fmt(d.rac.km)} km</div></div>
+    <div class="metric-card"><div class="tag">RAC</div><div class="code-row"><span class="icon-circle">${CLOCK_SVG}</span><span class="m-name">Total Duration</span></div><div class="big-num">${fmt(d.rac.duration_hours)} hrs</div></div>
+    <div class="metric-card"><div class="tag">RAC</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Active Buses</span></div><div class="big-num">${d.rac.active_bus}</div></div>
+    <div class="metric-card"><div class="tag">RAC</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Total Buses</span></div><div class="big-num">${d.rac.total_bus}</div></div>
   `;
 
   // Trip.com
   document.getElementById("tripStats").innerHTML = `
-    <div class="stat"><div class="label">Bookings</div><div class="val">${fmt(d.trip.bookings)}</div></div>
-    <div class="stat"><div class="label">Amount</div><div class="val">${money(d.trip.amount)}</div></div>
+    <div class="metric-card"><div class="tag">TRIP.COM</div><div class="code-row"><span class="icon-circle">${TICKET_SVG}</span><span class="m-name">Bookings</span></div><div class="big-num">${fmt(d.trip.bookings)}</div></div>
+    <div class="metric-card"><div class="tag">TRIP.COM</div><div class="code-row"><span class="icon-circle">${TICKET_SVG}</span><span class="m-name">Amount</span></div><div class="big-num">${money(d.trip.amount)}</div></div>
   `;
 
   // Deportees
   const totalDeportees = CITIES.reduce((sum,c)=> sum + d.murahalin.byCity[c], 0);
   document.getElementById("murahalinTop").innerHTML = `
-    <div class="stat"><div class="label">Total Deportees</div><div class="val">${fmt(totalDeportees)}</div></div>
-    <div class="stat"><div class="label">Serviceability</div><div class="val">${roundPct(d.murahalin.readiness)}%${trendArrow(d.murahalin.readiness, p.murahalin.readiness, p.hasData)}</div></div>
+    <div class="metric-card"><div class="tag">DEPORTEES</div><div class="code-row"><span class="icon-circle">${EXIT_SVG}</span><span class="m-name">Total Deportees</span></div><div class="big-num">${fmt(totalDeportees)}</div></div>
+    <div class="metric-card"><div class="tag">DEPORTEES</div><div class="code-row"><span class="icon-circle">${SHIELD_SVG}</span><span class="m-name">Serviceability</span></div><div class="big-num">${roundPct(d.murahalin.readiness)}%${trendArrow(d.murahalin.readiness, p.murahalin.readiness, p.hasData)}</div></div>
   `;
   const maxDep = Math.max(...CITIES.map(c=>d.murahalin.byCity[c]));
   document.getElementById("murahalinChart").innerHTML = `
@@ -774,52 +994,78 @@ function render(){
         return `<div class="bar-col">
                   <div class="bar-val">${fmt(v)}</div>
                   <div class="bar" style="height:${h}px"></div>
-                  <div class="bar-name">${c}</div>
+                  <div class="bar-name">${cityLabel(c)}</div>
                 </div>`;
       }).join("")}
     </div>`;
-
-  // Crew Trips donut chart
-  const donutColors = ["#1d6fd6", "#1c4066", "#5b9bdb", "#8791a0"];
-  const totalTrips = CITIES.reduce((a,c)=>a+d.crew[c].trips,0);
-  let acc = 0;
-  const segments = CITIES.map((c,i)=>{
-    const v = d.crew[c].trips;
-    const pct = totalTrips ? (v/totalTrips)*100 : 0;
-    const seg = `${donutColors[i]} ${acc}% ${acc+pct}%`;
-    acc += pct;
-    return seg;
-  });
-  document.getElementById("crewPie").innerHTML = `
-    <div class="donut" style="background:conic-gradient(${segments.join(",")})">
-      <div class="donut-hole">
-        <div class="d-val">${fmt(totalTrips)}</div>
-        <div class="d-label">Crew Trips</div>
-      </div>
-    </div>
-    <div class="donut-legend">
-      ${CITIES.map((c,i)=>`
-        <div class="leg-row">
-          <span class="dot" style="background:${donutColors[i]}"></span>
-          ${c} <span class="leg-val">${fmt(d.crew[c].trips)}</span>
-        </div>`).join("")}
-    </div>`;
-
-  // Crew
-  document.getElementById("crewTable").innerHTML = CITIES.map(c=>{
-    const r = d.crew[c], pr = p.crew[c];
+  document.getElementById("murahalinTable").innerHTML = CITIES.map(c=>{
+    const cur = d.murahalin.byCityReadiness[c], prev = p.murahalin.byCityReadiness[c];
     return `<tr>
-      <td>${c}</td><td>${fmt(r.count)}</td><td>${r.buses}</td>
-      <td>${r.readiness}%${trendArrow(r.readiness, pr.readiness, p.hasData)}</td>
+      <td>${cityLabel(c)}</td><td>${fmt(d.murahalin.byCity[c])}</td>
+      <td>${cur}%${trendArrow(cur, prev, p.hasData)}</td>
     </tr>`;
-  }).join("") + (()=>{
-    const totCount = CITIES.reduce((a,c)=>a+d.crew[c].count,0);
-    const totBuses = CITIES.reduce((a,c)=>a+d.crew[c].buses,0);
-    const avgRead = CITIES.reduce((a,c)=>a+d.crew[c].readiness,0)/CITIES.length;
-    return `<tr class="total-row">
-      <td>Total</td><td>${fmt(totCount)}</td><td>${totBuses}</td><td>${roundPct(avgRead)}%</td>
-    </tr>`;
-  })();
+  }).join("");
+
+  // Crew city tabs
+  const crewTabsWrap = document.getElementById("crewCityTabs");
+  crewTabsWrap.innerHTML = ["Overall", ...CITIES].map(name=>
+    `<div class="city-tab${crewCityFilter===name?' active':''}" data-city="${name}">${cityLabel(name)}</div>`
+  ).join("");
+  crewTabsWrap.querySelectorAll(".city-tab").forEach(el=>{
+    el.onclick = ()=>{ crewCityFilter = el.dataset.city; render(); };
+  });
+
+
+  if(crewCityFilter === "Overall"){
+    document.getElementById("crewOverallView").style.display = "";
+    document.getElementById("crewSingleView").style.display = "none";
+
+    const totalCrewCount = CITIES.reduce((a,c)=>a+d.crew[c].count,0);
+    const totalCrewBuses = CITIES.reduce((a,c)=>a+d.crew[c].buses,0);
+    const avgCrewReadiness = CITIES.reduce((a,c)=>a+d.crew[c].readiness,0)/CITIES.length;
+    const donutColors = ["#1d6fd6", "#1c4066", "#5b9bdb", "#8791a0"];
+    const totalTrips = CITIES.reduce((a,c)=>a+d.crew[c].trips,0);
+    let acc = 0;
+    const segments = CITIES.map((c,i)=>{
+      const v = d.crew[c].trips;
+      const pct = totalTrips ? (v/totalTrips)*100 : 0;
+      const seg = `${donutColors[i]} ${acc}% ${acc+pct}%`;
+      acc += pct;
+      return seg;
+    });
+    document.getElementById("crewPie").innerHTML = `
+      <div class="donut" style="background:conic-gradient(${segments.join(",")})">
+        <div class="donut-hole">
+          <div class="d-val">${fmt(totalTrips)}</div>
+          <div class="d-label">Crew Trips</div>
+        </div>
+      </div>
+      <div class="donut-legend">
+        ${CITIES.map((c,i)=>`
+          <div class="leg-row">
+            <span class="dot" style="background:${donutColors[i]}"></span>
+            ${cityLabel(c)} <span class="leg-val">${fmt(d.crew[c].trips)}</span>
+          </div>`).join("")}
+      </div>`;
+
+    document.getElementById("crewTop").innerHTML = `
+      <div class="metric-card"><div class="tag">CREW</div><div class="code-row"><span class="icon-circle">${USERS_SVG}</span><span class="m-name">Total Crew Count</span></div><div class="big-num">${fmt(totalCrewCount)}</div></div>
+      <div class="metric-card"><div class="tag">CREW</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Total Crew Buses</span></div><div class="big-num">${fmt(totalCrewBuses)}</div></div>
+      <div class="metric-card"><div class="tag">CREW</div><div class="code-row"><span class="icon-circle">${SHIELD_SVG}</span><span class="m-name">Crew Serviceability</span></div><div class="big-num">${roundPct(avgCrewReadiness)}%</div></div>
+    `;
+  } else {
+    document.getElementById("crewOverallView").style.display = "none";
+    const singleWrap = document.getElementById("crewSingleView");
+    singleWrap.style.display = "";
+    const c = crewCityFilter;
+    const r = d.crew[c], pr = p.crew[c];
+    singleWrap.innerHTML = `
+      <div class="metric-card"><div class="tag">${cityLabel(c)}</div><div class="code-row"><span class="icon-circle">${TRIP_SVG}</span><span class="m-name">Crew Trips</span></div><div class="big-num">${fmt(r.trips)}</div></div>
+      <div class="metric-card"><div class="tag">${cityLabel(c)}</div><div class="code-row"><span class="icon-circle">${USERS_SVG}</span><span class="m-name">Crew Count</span></div><div class="big-num">${fmt(r.count)}</div></div>
+      <div class="metric-card"><div class="tag">${cityLabel(c)}</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Crew Buses</span></div><div class="big-num">${r.buses}</div></div>
+      <div class="metric-card"><div class="tag">${cityLabel(c)}</div><div class="code-row"><span class="icon-circle">${SHIELD_SVG}</span><span class="m-name">Crew Serviceability</span></div><div class="big-num">${r.readiness}%${trendArrow(r.readiness, pr.readiness, p.hasData)}</div></div>
+    `;
+  }
 }
 
 async function init(){
