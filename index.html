@@ -192,7 +192,7 @@
 
   /* ===== Quadrant layout ===== */
   .quadrant-grid{
-    display:grid; grid-template-columns:1fr 1fr; gap:18px;
+    display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start;
   }
   .quadrant{
     background:var(--white); border:1px solid var(--gray-200); border-radius:12px;
@@ -219,6 +219,20 @@
     color:var(--gray-500); margin:18px 0 10px;
   }
   .sub-section-label:first-of-type{ margin-top:0; }
+
+  /* ===== Hero stat: one prominent headline number ===== */
+  .hero-stat{
+    display:flex; align-items:center; gap:16px;
+    background:var(--white); border:1px solid var(--gray-200); border-left:4px solid #0e7490;
+    border-radius:0 12px 12px 0; padding:16px 20px; margin-bottom:18px;
+  }
+  .hero-stat .hero-icon{
+    width:52px; height:52px; border-radius:50%; background:var(--navy-100); color:#0e7490;
+    display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  .hero-stat .hero-icon svg{ width:24px; height:24px; }
+  .hero-stat .hero-num{ font-size:28px; font-weight:800; line-height:1.1; color:var(--navy-950); }
+  .hero-stat .hero-label{ font-size:11px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:var(--gray-500); margin-top:2px; }
   .sub-section-label.accent-rac, .sub-section-label.accent-trip{
     font-size:13.5px; letter-spacing:.2px; text-transform:none;
     display:flex; align-items:center; gap:7px;
@@ -369,6 +383,7 @@
         </div>
         <div class="city-tabs" id="stationCityTabs"></div>
         <div id="stationsOverallView">
+          <div class="hero-stat" id="stationsHeroFlights"></div>
           <div class="sub-section-label">Flights by station</div>
           <div class="chart-wrap" id="stationsFlightChart"></div>
           <div class="sub-section-label">Totals</div>
@@ -939,8 +954,14 @@ function render(){
         }).join("")}
       </div>`;
 
+    document.getElementById("stationsHeroFlights").innerHTML = `
+      <span class="hero-icon">${PLANE_SVG}</span>
+      <div>
+        <div class="hero-num">${fmt(totFlights)}</div>
+        <div class="hero-label">Total Flights</div>
+      </div>`;
+
     document.getElementById("stationsOverallTotals").innerHTML = `
-      <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${PLANE_SVG}</span><span class="m-name">Total Flights</span></div><div class="big-num">${fmt(totFlights)}</div></div>
       <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${PEOPLE_SVG}</span><span class="m-name">Total Passengers</span></div><div class="big-num">${fmt(totPax)}</div></div>
       <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Total Pax Trip</span></div><div class="big-num">${fmt(totTrips)}</div></div>
       <div class="metric-card"><div class="tag">STATIONS</div><div class="code-row"><span class="icon-circle">${BUS_SVG}</span><span class="m-name">Total Pax Bus</span></div><div class="big-num">${totBuses}</div></div>
